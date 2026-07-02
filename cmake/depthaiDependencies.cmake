@@ -54,7 +54,15 @@ if(NOT CONFIG_MODE OR (CONFIG_MODE AND NOT DEPTHAI_SHARED_LIBS))
     find_package(ZLIB REQUIRED)
     find_package(Eigen3 ${_QUIET} CONFIG REQUIRED)
 
-    # spdlog for library and device logging
+    # spdlog for library and device logging.
+    # Kompute pulls fmt via vcpkg; use the same vcpkg fmt+spdlog pair (fmt 9.x +
+    # spdlog with SPDLOG_FMT_EXTERNAL) so we never mix vcpkg fmt headers with
+    # system libspdlog built against fmt v8.
+    if(DEPTHAI_ENABLE_KOMPUTE AND VCPKG_INSTALLED_DIR AND VCPKG_TARGET_TRIPLET)
+        set(_vcpkg_triplet_dir "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
+        set(fmt_DIR "${_vcpkg_triplet_dir}/share/fmt" CACHE PATH "vcpkg fmt for kompute builds" FORCE)
+        set(spdlog_DIR "${_vcpkg_triplet_dir}/share/spdlog" CACHE PATH "vcpkg spdlog for kompute builds" FORCE)
+    endif()
     find_package(spdlog ${_QUIET} CONFIG REQUIRED)
     find_package(fmt ${_QUIET} CONFIG REQUIRED)
 

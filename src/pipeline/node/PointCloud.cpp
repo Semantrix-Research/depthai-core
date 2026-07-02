@@ -24,7 +24,7 @@
 #include "pipeline/ThreadedNodeImpl.hpp"
 
 #ifdef DEPTHAI_ENABLE_KOMPUTE
-    #include "depthai/shaders/depth2pointcloud.hpp"
+    #include "depthai/shaders/rgbd2pointcloud.hpp"
 #endif
 #include "utility/PimplImpl.hpp"
 
@@ -282,7 +282,7 @@ void PointCloud::Impl::initializeGPU(uint32_t device) {
     tensorsInitialized = false;
 
     mgr = std::make_shared<kp::Manager>(device);
-    shader = std::vector<uint32_t>(shaders::DEPTH2POINTCLOUD_COMP_SPV.begin(), shaders::DEPTH2POINTCLOUD_COMP_SPV.end());
+    shader = std::vector<uint32_t>(shaders::RGBD2POINTCLOUD_COMP_SPV.begin(), shaders::RGBD2POINTCLOUD_COMP_SPV.end());
     computeMethod = ComputeMethod::GPU;
 #else
     (void)device;

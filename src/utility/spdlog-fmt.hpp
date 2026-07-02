@@ -1,6 +1,7 @@
 #pragma once
 
 #include <spdlog/fmt/fmt.h>
+#include "utility/FmtCompatibility.hpp"
 
 #if FMT_VERSION >= 90000
     #include <spdlog/fmt/ostr.h>
